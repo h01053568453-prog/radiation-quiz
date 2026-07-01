@@ -56,6 +56,8 @@
   .tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--pick-bg);color:var(--brand);font-weight:600}
   .tag.multi{background:#fff3e0;color:#c77700}
   .stem{font-size:17px;font-weight:600;line-height:1.55}
+  .qimg{display:block;max-width:100%;margin:14px auto 0;border:1px solid var(--line);
+    border-radius:10px;background:#fff}
   .opts{margin-top:16px;display:flex;flex-direction:column;gap:10px}
   .opt{border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;gap:12px;
     align-items:flex-start;cursor:pointer;background:#fff;transition:all .12s}
@@ -223,6 +225,7 @@
        '<span class="tag '+(isMulti?'multi':'')+'">'+(isMulti?'多选题':'单选题')+'</span>'+
        (state.wrong[q.id]?'<span class="tag" style="background:var(--no-bg);color:var(--no)">曾做错</span>':'')+'</div>';
     h+='<div class="stem">'+esc(q.stem)+'</div>';
+    if(q.image){ h+='<img class="qimg" src="'+q.image+'" alt="题图">'; }
     h+='<div class="opts" id="opts">';
     Object.keys(q.options).forEach(function(k){
       h+='<div class="opt" data-k="'+k+'"><div class="key">'+k+'</div><div class="val">'+esc(q.options[k])+'</div></div>';
